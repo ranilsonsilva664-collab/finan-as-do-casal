@@ -79,7 +79,7 @@ export default function SummaryCards({ income, expense, savings, goal, onEditGoa
                 {it.icon}
               </span>
             </div>
-          <div className="mt-2 text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-2 text-base sm:text-xl font-bold text-slate-900 tabular-nums">
             {it.value}
           </div>
           {it.footer && (

@@ -93,7 +93,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
       <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm animate-fade-up" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl animate-scale-in overflow-hidden"
+        className="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl animate-scale-in flex flex-col max-h-[90vh]"
       >
         {/* Header */}
         <div className={`p-5 text-white relative overflow-hidden ${isIncome ? "bg-gradient-to-br from-emerald-500 to-green-600" : "bg-gradient-to-br from-rose-500 to-pink-600"}`}>
@@ -118,7 +118,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
         </div>
 
         {/* Body */}
-        <div className="p-5 space-y-4">
+        <div className="p-5 space-y-4 overflow-y-auto flex-1">
           <Field label="Descrição">
             <input
               autoFocus

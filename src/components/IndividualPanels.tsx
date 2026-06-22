@@ -65,11 +65,11 @@ export default function IndividualPanels({ transactions, settings, onEditSalary,
           <div className="space-y-2 relative z-10">
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Receita Total (Fixo + Extra)</div>
-              <div className="text-sm font-bold text-slate-700">{brl(p1TotalReceita)}</div>
+              <div className="text-xs sm:text-sm font-bold text-slate-700">{brl(p1TotalReceita)}</div>
             </div>
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Gastos do Mês</div>
-              <div className="text-sm font-bold text-rose-600">{brl(p1Gastos)}</div>
+              <div className="text-xs sm:text-sm font-bold text-rose-600">{brl(p1Gastos)}</div>
             </div>
             <div className="pt-2 border-t border-slate-100">
               <div className="text-[9px] uppercase font-semibold text-slate-400">Restante na Conta</div>
@@ -93,11 +93,11 @@ export default function IndividualPanels({ transactions, settings, onEditSalary,
           <div className="space-y-2 relative z-10">
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Receita Total (Fixo + Extra)</div>
-              <div className="text-sm font-bold text-slate-700">{brl(p2TotalReceita)}</div>
+              <div className="text-xs sm:text-sm font-bold text-slate-700">{brl(p2TotalReceita)}</div>
             </div>
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Gastos do Mês</div>
-              <div className="text-sm font-bold text-rose-600">{brl(p2Gastos)}</div>
+              <div className="text-xs sm:text-sm font-bold text-rose-600">{brl(p2Gastos)}</div>
             </div>
             <div className="pt-2 border-t border-slate-100">
               <div className="text-[9px] uppercase font-semibold text-slate-400">Restante na Conta</div>
