@@ -104,12 +104,12 @@ export default function SharedBills({ bills, settings, currentDate, onAdd, onTog
         )}
 
         <div className="flex flex-wrap gap-2 items-center">
-          <input type="text" placeholder="Nome (Ex: Aluguel)" value={name} onChange={e => setName(e.target.value)} className="w-full sm:flex-[2] bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 transition" />
+          <input type="text" placeholder="Nome (Ex: Aluguel)" value={name} onChange={e => setName(e.target.value)} className="min-w-0 w-full sm:flex-[2] bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 transition" />
           <div className="flex gap-2 w-full sm:w-auto sm:flex-[2]">
-            <input type="number" placeholder="Valor" value={amount} onChange={e => setAmount(e.target.value)} className="flex-[2] bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 transition" />
-            <input type="number" placeholder="Dia" value={dueDay} onChange={e => setDueDay(e.target.value)} className="flex-[1] bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 text-center transition" />
+            <input type="number" placeholder="Valor" value={amount} onChange={e => setAmount(e.target.value)} className="min-w-0 flex-[2] bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 transition" />
+            <input type="number" placeholder="Dia" value={dueDay} onChange={e => setDueDay(e.target.value)} className="min-w-0 flex-[1] bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 text-center transition" />
           </div>
-          <select value={responsible} onChange={e => setResponsible(e.target.value as PartnerType)} className="w-full sm:w-auto flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 transition">
+          <select value={responsible} onChange={e => setResponsible(e.target.value as PartnerType)} className="min-w-0 w-full sm:w-auto flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-violet-400 transition">
             <option value="both">Dividir a conta</option>
             <option value="partner1">{settings.partner1Name}</option>
             <option value="partner2">{settings.partner2Name}</option>

@@ -37,7 +37,7 @@ export default function Objectives({ objectives, onAdd, onToggle, onRemove }: Pr
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAdd()}
             placeholder="Ex: Viajar nas férias 🌴"
-            className="flex-1 rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+            className="flex-1 min-w-0 rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
           />
           <button
             onClick={handleAdd}
