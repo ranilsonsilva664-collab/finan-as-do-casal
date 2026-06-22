@@ -22,6 +22,9 @@ export default function App() {
   const [dreams, setDreams] = useState<Dream[]>([]);
   const [objectives, setObjectives] = useState<Objective[]>([]);
   const [monthlyGoal, setMonthlyGoal] = useState<number>(3000);
+  const [theme, setTheme] = useState<"light" | "dark">(
+    () => (localStorage.getItem("theme") as "light" | "dark") || "light"
+  );
   const [settings, setSettings] = useState<CoupleSettings>({
     partner1Name: "Pessoa 1",
     partner2Name: "Pessoa 2",
@@ -31,6 +34,15 @@ export default function App() {
     monthlyGoal: 3000,
   });
   const [sharedBills, setSharedBills] = useState<SharedBill[]>([]);
+
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     const qTransactions = query(collection(db, "transactions"), orderBy("date", "desc"));
@@ -325,23 +337,32 @@ export default function App() {
         </div>
 
         {/* Header */}
-        <header className="mt-5 flex items-center gap-3 animate-fade-up">
-          <div className="relative">
-            <div className="absolute inset-0 blur-lg bg-pink-400/40 rounded-full" />
-            <div className="relative w-12 h-12 rounded-2xl bg-white/80 backdrop-blur flex items-center justify-center shadow-md">
-              <span className="animate-heart inline-flex">
-                <HeartIcon className="w-7 h-7" />
-              </span>
+        <header className="mt-5 flex items-center justify-between animate-fade-up">
+          <div className="flex items-center gap-3">
+            <div className="relative">
+              <div className="absolute inset-0 blur-lg bg-pink-400/40 rounded-full" />
+              <div className="relative w-12 h-12 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur flex items-center justify-center shadow-md">
+                <span className="animate-heart inline-flex">
+                  <HeartIcon className="w-7 h-7" />
+                </span>
+              </div>
+            </div>
+            <div>
+              <h1 className="text-2xl font-extrabold text-brand-gradient leading-tight">
+                Finanças do Casal
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                Construindo sonhos juntos
+              </p>
             </div>
           </div>
-          <div>
-            <h1 className="text-2xl font-extrabold text-brand-gradient leading-tight">
-              Finanças do Casal
-            </h1>
-            <p className="text-xs text-slate-500 font-medium">
-              Construindo sonhos juntos
-            </p>
-          </div>
+          <button
+            onClick={() => setTheme(t => t === "light" ? "dark" : "light")}
+            className="w-10 h-10 rounded-full flex items-center justify-center glass hover:bg-white/50 dark:hover:bg-slate-800/50 transition active:scale-95"
+            aria-label="Alternar tema"
+          >
+            {theme === "light" ? "🌙" : "☀️"}
+          </button>
         </header>
 
         {/* Reminders */}

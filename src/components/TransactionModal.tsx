@@ -93,7 +93,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
       <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm animate-fade-up" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl animate-scale-in flex flex-col max-h-[90vh]"
+        className="relative w-full sm:max-w-md bg-white dark:bg-slate-800 rounded-t-3xl sm:rounded-3xl shadow-2xl animate-scale-in flex flex-col max-h-[90vh]"
       >
         {/* Header */}
         <div className={`p-5 text-white relative overflow-hidden ${isIncome ? "bg-gradient-to-br from-emerald-500 to-green-600" : "bg-gradient-to-br from-rose-500 to-pink-600"}`}>
@@ -126,20 +126,20 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={isIncome ? "Ex: Salário, Freela..." : "Ex: Mercado, Aluguel..."}
-              className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+              className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
             />
           </Field>
 
           <Field label={repeatMode === "installments" ? "Valor da Parcela" : "Valor"}>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-semibold">R$</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm font-semibold">R$</span>
               <input
                 type="number"
                 inputMode="decimal"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0,00"
-                className="w-full rounded-xl bg-slate-50 border border-slate-200 pl-10 pr-4 py-3 text-lg font-bold tabular-nums outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white pl-10 pr-4 py-3 text-lg font-bold tabular-nums outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
               />
             </div>
           </Field>
@@ -149,7 +149,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+              className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
             />
           </Field>
 
@@ -185,7 +185,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
                     className={`rounded-xl border px-2 py-2.5 text-xs font-semibold flex flex-col items-center gap-1 transition ${
                       active
                         ? "border-transparent bg-gradient-to-br from-violet-500 to-pink-500 text-white shadow-md shadow-violet-500/30"
-                        : "border-slate-200 bg-white hover:border-violet-300 text-slate-600"
+                        : "border-slate-200 bg-white hover:border-violet-300 text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-violet-400"
                     }`}
                   >
                     <span className="text-lg">{meta.emoji}</span>
@@ -200,19 +200,19 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
             <div className="grid grid-cols-3 gap-2">
               <button 
                 onClick={() => setRepeatMode("none")} 
-                className={`py-2 px-2 text-xs font-semibold rounded-xl border-2 transition ${repeatMode === "none" ? "border-violet-500 bg-violet-50 text-violet-700" : "border-slate-100 bg-white text-slate-500 hover:border-slate-200"}`}
+                className={`py-2 px-2 text-xs font-semibold rounded-xl border-2 transition ${repeatMode === "none" ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300" : "border-slate-100 bg-white text-slate-500 hover:border-slate-200 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600"}`}
               >
                 Não repetir
               </button>
               <button 
                 onClick={() => setRepeatMode("fixed")} 
-                className={`py-2 px-2 text-xs font-semibold rounded-xl border-2 transition ${repeatMode === "fixed" ? "border-violet-500 bg-violet-50 text-violet-700" : "border-slate-100 bg-white text-slate-500 hover:border-slate-200"}`}
+                className={`py-2 px-2 text-xs font-semibold rounded-xl border-2 transition ${repeatMode === "fixed" ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300" : "border-slate-100 bg-white text-slate-500 hover:border-slate-200 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600"}`}
               >
                 Fixo (Sempre)
               </button>
               <button 
                 onClick={() => setRepeatMode("installments")} 
-                className={`py-2 px-2 text-xs font-semibold rounded-xl border-2 transition ${repeatMode === "installments" ? "border-violet-500 bg-violet-50 text-violet-700" : "border-slate-100 bg-white text-slate-500 hover:border-slate-200"}`}
+                className={`py-2 px-2 text-xs font-semibold rounded-xl border-2 transition ${repeatMode === "installments" ? "border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300" : "border-slate-100 bg-white text-slate-500 hover:border-slate-200 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600"}`}
               >
                 Parcelado
               </button>
@@ -226,7 +226,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
                 value={installments}
                 onChange={(e) => setInstallments(e.target.value)}
                 placeholder="Ex: 12"
-                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
               />
             </Field>
           )}
@@ -235,7 +235,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
             <div className="grid grid-cols-2 gap-3 mt-2">
               <button
                 onClick={onDelete}
-                className="w-full rounded-2xl py-3.5 bg-rose-50 text-rose-600 text-sm font-bold transition hover:bg-rose-100"
+                className="w-full rounded-2xl py-3.5 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:bg-rose-900/20 dark:text-rose-400 dark:hover:bg-rose-900/40 text-sm font-bold transition"
               >
                 Excluir
               </button>
@@ -273,7 +273,7 @@ export default function TransactionModal({ open, type, editingTx, settings, sele
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 block">
+      <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 block">
         {label}
       </span>
       {children}
@@ -287,8 +287,8 @@ function PartnerBtn({ label, active, onClick }: { label: string; active: boolean
       onClick={onClick}
       className={`rounded-xl border px-1 py-2.5 text-[11px] font-bold text-center transition ${
         active
-          ? "border-transparent bg-slate-800 text-white shadow-md"
-          : "border-slate-200 bg-white hover:border-slate-300 text-slate-600"
+          ? "border-transparent bg-slate-800 text-white dark:bg-violet-600"
+          : "border-slate-200 bg-white hover:border-slate-300 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-600"
       }`}
     >
       <span className="line-clamp-1">{label}</span>

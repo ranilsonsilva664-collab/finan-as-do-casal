@@ -53,14 +53,14 @@ export default function Charts({ transactions, selectedDate }: Props) {
   return (
     <section className="space-y-4">
       <div className="mb-3">
-        <h2 className="text-lg font-bold text-slate-900">Análise do Mês</h2>
-        <p className="text-xs text-slate-500">Visão detalhada das finanças</p>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Análise do Mês</h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Visão detalhada das finanças</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Despesas por categoria */}
         <div className="glass rounded-3xl p-4">
-          <h3 className="text-sm font-bold text-slate-700 mb-4 text-center">Despesas por Categoria</h3>
+          <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-4 text-center">Despesas por Categoria</h3>
           {pieData.length > 0 ? (
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -88,7 +88,7 @@ export default function Charts({ transactions, selectedDate }: Props) {
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="h-64 flex items-center justify-center text-xs text-slate-400">
+            <div className="h-64 flex items-center justify-center text-xs text-slate-400 dark:text-slate-500">
               Nenhuma despesa registrada neste mês
             </div>
           )}
@@ -96,7 +96,7 @@ export default function Charts({ transactions, selectedDate }: Props) {
 
         {/* Fluxo Diário */}
         <div className="glass rounded-3xl p-4">
-          <h3 className="text-sm font-bold text-slate-700 mb-4 text-center">Fluxo Diário</h3>
+          <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-4 text-center">Fluxo Diário</h3>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>

@@ -49,8 +49,8 @@ export default function Dreams({ dreams, onContribute, onAddDream, onUpdateDream
     <section>
       <div className="flex items-end justify-between mb-3">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">Nossos Sonhos</h2>
-          <p className="text-xs text-slate-500">Cadastre e edite os sonhos de vocês 💫</p>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">Nossos Sonhos</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Cadastre e edite os sonhos de vocês 💫</p>
         </div>
         <button
           onClick={handleOpenCreate}
@@ -62,8 +62,8 @@ export default function Dreams({ dreams, onContribute, onAddDream, onUpdateDream
 
       <div className="grid grid-cols-1 gap-4">
         {dreams.length === 0 ? (
-          <div className="glass rounded-3xl p-8 text-center text-sm text-slate-400">
-            Nenhum sonho cadastrado. Clique em <span className="font-semibold text-violet-600">Novo Sonho</span> para começar! ✨
+          <div className="glass rounded-3xl p-8 text-center text-sm text-slate-400 dark:text-slate-500">
+            Nenhum sonho cadastrado. Clique em <span className="font-semibold text-violet-600 dark:text-violet-400">Novo Sonho</span> para começar! ✨
           </div>
         ) : (
           dreams.map((d, i) => (
@@ -258,7 +258,7 @@ function DreamModal({
       <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm animate-fade-up" />
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl animate-scale-in overflow-hidden max-h-[90vh] flex flex-col"
+        className="relative w-full sm:max-w-md bg-white dark:bg-slate-800 rounded-t-3xl sm:rounded-3xl shadow-2xl animate-scale-in overflow-hidden max-h-[90vh] flex flex-col"
       >
         {/* Header */}
         <div className={`p-5 text-white relative overflow-hidden bg-gradient-to-br ${gradient}`}>
@@ -281,7 +281,7 @@ function DreamModal({
         {/* Body */}
         <div className="p-5 space-y-4 overflow-y-auto flex-1">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 block">
               Ícone / Emoji
             </span>
             <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
@@ -292,8 +292,8 @@ function DreamModal({
                   onClick={() => setEmoji(e)}
                   className={`flex-shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center text-xl transition ${
                     emoji === e
-                      ? "bg-violet-100 border-2 border-violet-500 shadow-sm"
-                      : "bg-slate-50 border border-slate-200 hover:bg-slate-100"
+                      ? "bg-violet-100 dark:bg-violet-900/50 border-2 border-violet-500 shadow-sm"
+                      : "bg-slate-50 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:border-slate-700 dark:hover:bg-slate-800"
                   }`}
                 >
                   {e}
@@ -303,7 +303,7 @@ function DreamModal({
           </div>
 
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 block">
               Título do Sonho
             </span>
             <input
@@ -311,13 +311,13 @@ function DreamModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ex: Nossa Viagem para Paris 🗼"
-              className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+              className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white px-4 py-3 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 block">
                 Valor da Meta (R$)
               </span>
               <input
@@ -326,11 +326,11 @@ function DreamModal({
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
                 placeholder="Ex: 15000"
-                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-3 text-sm font-bold tabular-nums outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white px-3 py-3 text-sm font-bold tabular-nums outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
               />
             </div>
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 block">
                 Já Guardado (R$)
               </span>
               <input
@@ -339,13 +339,13 @@ function DreamModal({
                 value={saved}
                 onChange={(e) => setSaved(e.target.value)}
                 placeholder="Ex: 2500"
-                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-3 text-sm font-bold tabular-nums outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+                className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 dark:text-white px-3 py-3 text-sm font-bold tabular-nums outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
               />
             </div>
           </div>
 
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5 block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5 block">
               Aparência do Card
             </span>
             <div className="space-y-2">
@@ -370,7 +370,7 @@ function DreamModal({
               <button
                 type="button"
                 onClick={onDelete}
-                className="flex-shrink-0 rounded-2xl border border-rose-200 bg-rose-50 text-rose-600 font-semibold px-4 py-3.5 text-sm hover:bg-rose-100 transition active:scale-95"
+                className="flex-shrink-0 rounded-2xl border border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-900/50 dark:bg-rose-900/20 dark:text-rose-400 dark:hover:bg-rose-900/40 font-semibold px-4 py-3.5 text-sm hover:bg-rose-100 transition active:scale-95"
               >
                 Excluir
               </button>
@@ -379,7 +379,7 @@ function DreamModal({
               type="button"
               onClick={handleSave}
               disabled={!title.trim() || !target}
-              className="flex-1 rounded-2xl py-3.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-lg transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 rounded-2xl py-3.5 bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-sm font-bold shadow-lg transition active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isNew ? "Criar Sonho" : "Salvar Alterações"}
             </button>

@@ -67,11 +67,11 @@ export default function SummaryCards({ income, expense, savings, goal, onEditGoa
           <div
             key={it.label}
             onClick={isGoal ? handleEditGoal : undefined}
-            className={`glass rounded-2xl p-4 ring-1 ${it.ring} animate-fade-up ${isGoal ? "cursor-pointer hover:bg-white/50 transition group" : ""}`}
+            className={`glass rounded-2xl p-4 ring-1 ${it.ring} animate-fade-up ${isGoal ? "cursor-pointer hover:bg-white/50 dark:hover:bg-white/10 transition group" : ""}`}
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 group-hover:text-violet-600 transition">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition">
                 {it.label}
                 {isGoal && <span className="ml-1 opacity-50">✎</span>}
               </span>
@@ -79,7 +79,7 @@ export default function SummaryCards({ income, expense, savings, goal, onEditGoa
                 {it.icon}
               </span>
             </div>
-          <div className="mt-2 text-base sm:text-xl font-bold text-slate-900 tabular-nums">
+          <div className="mt-2 text-base sm:text-xl font-bold text-slate-900 dark:text-white tabular-nums">
             {it.value}
           </div>
           {it.footer && (

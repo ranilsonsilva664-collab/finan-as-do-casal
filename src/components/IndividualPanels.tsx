@@ -43,8 +43,8 @@ export default function IndividualPanels({ transactions, settings, onEditSalary,
     <section className="animate-fade-up">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">Cantinho Individual</h2>
-          <p className="text-xs text-slate-500">Acompanhe seu saldo do mês</p>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">Cantinho Individual</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Acompanhe seu saldo do mês</p>
         </div>
         <button onClick={onEditNames} className="text-xs font-semibold text-violet-600 bg-violet-50 hover:bg-violet-100 px-3 py-1.5 rounded-full transition">
           Editar Nomes
@@ -65,13 +65,13 @@ export default function IndividualPanels({ transactions, settings, onEditSalary,
           <div className="space-y-2 relative z-10">
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Receita Total (Fixo + Extra)</div>
-              <div className="text-xs sm:text-sm font-bold text-slate-700">{brl(p1TotalReceita)}</div>
+              <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">{brl(p1TotalReceita)}</div>
             </div>
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Gastos do Mês</div>
               <div className="text-xs sm:text-sm font-bold text-rose-600">{brl(p1Gastos)}</div>
             </div>
-            <div className="pt-2 border-t border-slate-100">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-700/50">
               <div className="text-[9px] uppercase font-semibold text-slate-400">Restante na Conta</div>
               <div className={`text-sm sm:text-base font-black ${p1Restante >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
                 {brl(p1Restante)}
@@ -84,7 +84,7 @@ export default function IndividualPanels({ transactions, settings, onEditSalary,
         <div className="glass rounded-2xl p-4 ring-1 ring-fuchsia-200/60 relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-fuchsia-400/10 to-transparent rounded-bl-full" />
           <div className="flex justify-between items-start mb-3">
-            <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <span className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
               <div className="w-2 h-2 rounded-full bg-fuchsia-500" />
               <span className="line-clamp-1">{settings.partner2Name}</span>
             </span>
@@ -93,13 +93,13 @@ export default function IndividualPanels({ transactions, settings, onEditSalary,
           <div className="space-y-2 relative z-10">
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Receita Total (Fixo + Extra)</div>
-              <div className="text-xs sm:text-sm font-bold text-slate-700">{brl(p2TotalReceita)}</div>
+              <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">{brl(p2TotalReceita)}</div>
             </div>
             <div>
               <div className="text-[9px] uppercase font-semibold text-slate-400">Gastos do Mês</div>
               <div className="text-xs sm:text-sm font-bold text-rose-600">{brl(p2Gastos)}</div>
             </div>
-            <div className="pt-2 border-t border-slate-100">
+            <div className="pt-2 border-t border-slate-100 dark:border-slate-700/50">
               <div className="text-[9px] uppercase font-semibold text-slate-400">Restante na Conta</div>
               <div className={`text-sm sm:text-base font-black ${p2Restante >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
                 {brl(p2Restante)}

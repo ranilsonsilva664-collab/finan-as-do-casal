@@ -10,8 +10,8 @@ export default function Stats({ totalSaved, goalPct, activeObjectives }: Props) 
   return (
     <section>
       <div className="mb-3">
-        <h2 className="text-lg font-bold text-slate-900">Estatísticas</h2>
-        <p className="text-xs text-slate-500">Conquistas em números</p>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Estatísticas</h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Conquistas em números</p>
       </div>
 
       <div className="grid grid-cols-3 gap-3">

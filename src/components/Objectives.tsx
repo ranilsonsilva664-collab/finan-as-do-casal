@@ -23,10 +23,10 @@ export default function Objectives({ objectives, onAdd, onToggle, onRemove }: Pr
   return (
     <section>
       <div className="mb-3">
-        <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
           🎯 Nossos Objetivos
         </h2>
-        <p className="text-xs text-slate-500">Pequenas vitórias do casal</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Pequenas vitórias do casal</p>
       </div>
 
       <div className="glass rounded-3xl p-4">
@@ -37,7 +37,7 @@ export default function Objectives({ objectives, onAdd, onToggle, onRemove }: Pr
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAdd()}
             placeholder="Ex: Viajar nas férias 🌴"
-            className="flex-1 min-w-0 rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
+            className="flex-1 min-w-0 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white px-3 py-2.5 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-200 transition"
           />
           <button
             onClick={handleAdd}
@@ -50,14 +50,14 @@ export default function Objectives({ objectives, onAdd, onToggle, onRemove }: Pr
 
         <ul className="mt-4 space-y-2">
           {objectives.length === 0 && (
-            <li className="text-sm text-slate-400 text-center py-6">
+            <li className="text-sm text-slate-400 dark:text-slate-500 text-center py-6">
               Nenhum objetivo ainda. Que tal sonhar juntos? 💜
             </li>
           )}
           {objectives.map((o, i) => (
             <li
               key={o.id}
-              className="group flex items-center gap-3 rounded-2xl bg-white/70 border border-slate-100 px-3 py-2.5 animate-fade-up"
+              className="group flex items-center gap-3 rounded-2xl bg-white/70 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700 px-3 py-2.5 animate-fade-up"
               style={{ animationDelay: `${i * 40}ms` }}
             >
               <button
@@ -65,7 +65,7 @@ export default function Objectives({ objectives, onAdd, onToggle, onRemove }: Pr
                 className={`flex-shrink-0 w-6 h-6 rounded-md border-2 transition flex items-center justify-center ${
                   o.done
                     ? "bg-gradient-to-br from-violet-500 to-pink-500 border-transparent text-white"
-                    : "border-slate-300 hover:border-violet-400"
+                    : "border-slate-300 dark:border-slate-600 hover:border-violet-400"
                 }`}
                 aria-label="marcar"
               >
@@ -75,7 +75,7 @@ export default function Objectives({ objectives, onAdd, onToggle, onRemove }: Pr
                   </svg>
                 )}
               </button>
-              <span className={`flex-1 text-sm ${o.done ? "line-through text-slate-400" : "text-slate-700"}`}>
+              <span className={`flex-1 text-sm ${o.done ? "line-through text-slate-400 dark:text-slate-500" : "text-slate-700 dark:text-slate-200"}`}>
                 {o.text}
               </span>
               <button
